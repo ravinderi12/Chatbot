@@ -1,6 +1,0 @@
-2025/09/11-23:33:11.740 49c0 Creating DB C:\Users\9050r\Desktop\sih\backend\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb since it was missing.
-2025/09/11-23:33:11.745 49c0 Reusing MANIFEST C:\Users\9050r\Desktop\sih\backend\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
-2025/09/11-23:33:11.746 49c0 Recovering log #677
-2025/09/11-23:33:11.752 49c0 Reusing old log C:\Users\9050r\Desktop\sih\backend\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/000677.log 
-2025/09/11-23:33:11.752 49c0 Delete type=2 #676
-2025/09/11-23:33:11.752 49c0 Delete type=2 #679
