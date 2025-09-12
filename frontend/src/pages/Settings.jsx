@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Save, Bell, Shield, Globe, Database } from 'lucide-react';
+import NotificationSettings from '../components/NotificationSettings'; // Assuming you create this component
 
 const Settings = () => {
   const [settings, setSettings] = useState({
@@ -39,6 +40,7 @@ const Settings = () => {
 
   return (
     <div className="space-y-6">
+    <div className="space-y-6 p-4 sm:p-6">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Settings</h1>
@@ -262,6 +264,16 @@ const Settings = () => {
             </button>
           </div>
         </div>
+      </div>
+
+      <div className="flex justify-end pt-4">
+        <button
+          onClick={handleSave}
+          className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center shadow-md"
+        >
+          <Save className="h-4 w-4 mr-2" />
+          Save All Changes
+        </button>
       </div>
     </div>
   );
