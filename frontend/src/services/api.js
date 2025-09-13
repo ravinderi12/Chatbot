@@ -4,6 +4,9 @@ class ApiService {
   async fetchAlerts() {
     try {
       const response = await fetch(`${API_BASE_URL}/alerts`);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
       return await response.json();
     } catch (error) {
       console.error('Error fetching alerts:', error);
@@ -20,6 +23,9 @@ class ApiService {
         },
         body: JSON.stringify(alertData),
       });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
       return await response.json();
     } catch (error) {
       console.error('Error adding alert:', error);

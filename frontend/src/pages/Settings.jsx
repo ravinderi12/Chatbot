@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Save, Bell, Shield, Globe, Database } from 'lucide-react';
-import NotificationSettings from '../components/NotificationSettings'; // Assuming you create this component
 
 const Settings = () => {
   const [settings, setSettings] = useState({
@@ -39,7 +38,6 @@ const Settings = () => {
   };
 
   return (
-    <div className="space-y-6">
     <div className="space-y-6 p-4 sm:p-6">
       <div className="flex justify-between items-center">
         <div>

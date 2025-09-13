@@ -28,6 +28,8 @@ const Dashboard = () => {
       setRecentAlerts(alertsData.slice(0, 3));
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
+      setStats({ totalQueries: 0, activeAlerts: 0, accuracyRate: 0, activeUsers: 0 });
+      setRecentAlerts([]);
     } finally {
       setLoading(false);
     }

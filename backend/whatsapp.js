@@ -106,17 +106,6 @@ Reply with 1, 2, or 3`;
   }
 
   async setUserLanguage(phone, languageChoice) {
-    const languages = { '1': 'Odia', '2': 'Hindi', '3': 'English' };
-    const language = languages[languageChoice];
-    
-    if (language) {
-      this.db.run(
-        'INSERT OR REPLACE INTO users (phone, language, last_active, queries, name, location) VALUES (?, ?, datetime("now"), 0, "New User", "Odisha")',
-        [phone, language]
-      );
-      return language;
-    }
-    return null;
     return new Promise((resolve, reject) => {
       const languages = { '1': 'Odia', '2': 'Hindi', '3': 'English' };
       const language = languages[languageChoice];
@@ -850,47 +839,25 @@ Emergency: Call 108`,
   }
 
   async storeQuery(phone, query, response, accuracy) {
-    // Handle language selection
-    if (['1', '2', '3'].includes(query.trim())) {
-      const language = await this.setUserLanguage(phone, query.trim());
-      if (language) return;
+    try {
+      await new Promise((resolve, reject) => {
+        this.db.run(
+          'INSERT INTO queries (query_text, response_text, accuracy_score) VALUES (?, ?, ?)',
+          [query, response, accuracy],
+          (err) => (err ? reject(err) : resolve())
+        );
+      });
+
+      await new Promise((resolve, reject) => {
+        this.db.run(
+          'UPDATE users SET last_active = datetime("now"), queries = queries + 1 WHERE phone = ?',
+          [phone],
+          (err) => (err ? reject(err) : resolve())
+        );
+      });
+    } catch (err) {
+      console.error('Database error:', err);
     }
-    // This logic is redundant and should be handled in `handleMessage`
-    // if (['1', '2', '3'].includes(query.trim())) {
-    //   const language = await this.setUserLanguage(phone, query.trim());
-    //   if (language) return;
-    // }
-
-    this.db.run(
-      'INSERT INTO queries (query_text, response_text, accuracy_score) VALUES (?, ?, ?)',
-      [query, response, accuracy],
-      (err) => {
-        if (err) console.error('Database error:', err);
-      }
-    );
-    await new Promise((resolve, reject) => {
-      this.db.run(
-        'INSERT INTO queries (query_text, response_text, accuracy_score) VALUES (?, ?, ?)',
-        [query, response, accuracy],
-        (err) => (err ? reject(err) : resolve())
-      );
-    });
-
-    // Update user activity
-    this.db.run(
-      'UPDATE users SET last_active = datetime("now"), queries = queries + 1 WHERE phone = ?',
-      [phone],
-      (err) => {
-        if (err) console.error('User update error:', err);
-      }
-    );
-    await new Promise((resolve, reject) => {
-      this.db.run(
-        'UPDATE users SET last_active = datetime("now"), queries = queries + 1 WHERE phone = ?',
-        [phone],
-        (err) => (err ? reject(err) : resolve())
-      );
-    });
   }
 
   start() {
